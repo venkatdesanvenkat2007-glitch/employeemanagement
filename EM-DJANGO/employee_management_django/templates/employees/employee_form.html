@@ -1,0 +1,234 @@
+<!--&lt;!&ndash;<!DOCTYPE html>&ndash;&gt;-->
+<!--&lt;!&ndash;<html lang="en">&ndash;&gt;-->
+<!--&lt;!&ndash;<head>&ndash;&gt;-->
+<!--&lt;!&ndash;    <meta charset="UTF-8">&ndash;&gt;-->
+<!--&lt;!&ndash;    <title>{% if employee %}Edit{% else %}Add{% endif %} Employee</title>&ndash;&gt;-->
+<!--&lt;!&ndash;</head>&ndash;&gt;-->
+<!--&lt;!&ndash;<body>&ndash;&gt;-->
+<!--&lt;!&ndash;    <h2>{% if employee %}Edit{% else %}Add{% endif %} Employee</h2>&ndash;&gt;-->
+<!--&lt;!&ndash;    <form method="post">&ndash;&gt;-->
+<!--&lt;!&ndash;        {% csrf_token %}&ndash;&gt;-->
+<!--&lt;!&ndash;        <p>&ndash;&gt;-->
+<!--&lt;!&ndash;            <label>Name:</label><br>&ndash;&gt;-->
+<!--&lt;!&ndash;            <input type="text" name="name" value="{{ employee.name|default:'' }}" required>&ndash;&gt;-->
+<!--&lt;!&ndash;        </p>&ndash;&gt;-->
+<!--&lt;!&ndash;        <p>&ndash;&gt;-->
+<!--&lt;!&ndash;            <label>Email:</label><br>&ndash;&gt;-->
+<!--&lt;!&ndash;            <input type="email" name="email" value="{{ employee.email|default:'' }}" required>&ndash;&gt;-->
+<!--&lt;!&ndash;        </p>&ndash;&gt;-->
+<!--&lt;!&ndash;        <p>&ndash;&gt;-->
+<!--&lt;!&ndash;            <label>Department:</label><br>&ndash;&gt;-->
+<!--&lt;!&ndash;            <input type="text" name="department" value="{{ employee.department|default:'' }}" required>&ndash;&gt;-->
+<!--&lt;!&ndash;        </p>&ndash;&gt;-->
+<!--&lt;!&ndash;        <p>&ndash;&gt;-->
+<!--&lt;!&ndash;            <label>Salary:</label><br>&ndash;&gt;-->
+<!--&lt;!&ndash;            <input type="number" name="salary" min="0" value="{{ employee.salary|default:'' }}" required>&ndash;&gt;-->
+<!--&lt;!&ndash;        </p>&ndash;&gt;-->
+<!--&lt;!&ndash;        <button type="submit">Save</button>&ndash;&gt;-->
+<!--&lt;!&ndash;        <a href="{% url 'employee_list' %}">Back</a>&ndash;&gt;-->
+<!--&lt;!&ndash;    </form>&ndash;&gt;-->
+<!--&lt;!&ndash;</body>&ndash;&gt;-->
+<!--&lt;!&ndash;</html>&ndash;&gt;-->
+
+
+<!--<h2>Add Employee</h2>-->
+
+<!--<form method="POST">-->
+<!--    {% csrf_token %}-->
+
+<!--    Name:-->
+<!--    <input type="text" name="name" required>-->
+<!--    <br><br>-->
+
+<!--    Email:-->
+<!--    <input type="email" name="email" required>-->
+<!--    <br><br>-->
+
+<!--    Department:-->
+<!--    <input type="text" name="department" required>-->
+<!--    <br><br>-->
+
+<!--    Salary:-->
+<!--    <input type="number" name="salary" required>-->
+<!--    <br><br>-->
+
+<!--    Username:-->
+<!--    <input type="text" name="username" required>-->
+<!--    <br><br>-->
+
+<!--    Password:-->
+<!--    <input type="password" name="password" required>-->
+<!--    <br><br>-->
+
+<!--    <button type="submit">Add Employee</button>-->
+
+<!--</form>-->
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Form</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            min-height: 100vh;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e3c72;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .save-btn {
+            background: #2563eb;
+            color: white;
+            width: 100%;
+        }
+
+        .save-btn:hover {
+            background: #1e40af;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>
+        {% if employee %}
+            Edit Employee
+        {% else %}
+            Add Employee
+        {% endif %}
+    </h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Employee Name</label>
+            <input type="text" name="name"
+                   value="{{ employee.name|default:'' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   value="{{ employee.email|default:'' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Department</label>
+            <input type="text" name="department"
+                   value="{{ employee.department|default:'' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Salary</label>
+            <input type="number" name="salary"
+                   value="{{ employee.salary|default:'' }}"
+                   min="0" required>
+        </div>
+
+        {% if not employee %}
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" required>
+        </div>
+        {% endif %}
+
+        <button type="submit" class="btn save-btn">
+            {% if employee %}Update Employee{% else %}Add Employee{% endif %}
+        </button>
+
+    </form>
+
+    <a href="{% url 'employee_list' %}" class="back-btn">
+        ← Back to Employee List
+    </a>
+
+</div>
+
+</body>
+</html>
+```
